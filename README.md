@@ -14,7 +14,7 @@ Needs Node 22+ and AI SDK 7 (`ai@^7`). Zod 3.25+ or 4 is a peer dependency of `a
 
 ## Set up
 
-1. Sign in at [x.supabird.io](https://x.supabird.io) (a SupaBird Pro plan or free trial is needed for the API).
+1. Sign in at [x.supabird.io](https://x.supabird.io) (SupaBird is a paid app with a free trial; there is no free plan).
 2. Create an API key under **Profile → API & Apps**. It starts with `sb_live_` and is shown once.
 3. Put it in your environment:
 
