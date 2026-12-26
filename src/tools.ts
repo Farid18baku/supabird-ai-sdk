@@ -10,14 +10,14 @@ const socialSet = z
   .describe(
     "A social set's name, id or one of its handles. Needed when the account has several sets (see listSocialSets); omit for the default set.",
   );
-const limit = (max: number) =>
+const limit = (max: number, fallback = 20) =>
   z
     .number()
     .int()
     .min(1)
     .max(max)
     .optional()
-    .describe(`How many posts to return, 1-${max}. Default 20.`);
+    .describe(`How many posts to return, 1-${max}. Default ${fallback}.`);
 const cursor = z
   .string()
   .optional()
@@ -189,7 +189,7 @@ export function createSupaBirdTools(options: SupaBirdOptions = {}) {
 
   const listPublishedPosts = tool({
     description: 'List published posts, newest first, with their public URLs on each network.',
-    inputSchema: z.object({ socialSet, limit: limit(100), cursor }),
+    inputSchema: z.object({ socialSet, limit: limit(25, 10), cursor }),
     execute: async ({ socialSet, limit, cursor }) =>
       client.request({
         method: 'GET',

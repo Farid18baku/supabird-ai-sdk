@@ -1,6 +1,6 @@
 {
   "name": "@supabird/ai-sdk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "SupaBird tools for the Vercel AI SDK: generate post ideas, save drafts, schedule posts and read analytics.",
   "type": "module",
   "license": "MIT",

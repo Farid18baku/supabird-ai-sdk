@@ -29,6 +29,18 @@ const opts = (m: ReturnType<typeof mockFetch>, extra = {}) => ({
 });
 
 describe('supabirdTools', () => {
+  it('keeps each list limit within what the API accepts', () => {
+    const tools = supabirdTools({ apiKey: 'k' }) as Record<string, any>;
+    for (const [name, max] of [
+      ['listScheduledPosts', 100],
+      ['listPublishedPosts', 25],
+      ['listDrafts', 50],
+    ] as const) {
+      expect(tools[name].inputSchema.safeParse({ limit: max }).success).toBe(true);
+      expect(tools[name].inputSchema.safeParse({ limit: max + 1 }).success).toBe(false);
+    }
+  });
+
   it('exposes all tools with descriptions and schemas', () => {
     const tools = supabirdTools({ apiKey: 'k' });
     expect(Object.keys(tools).sort()).toEqual(
